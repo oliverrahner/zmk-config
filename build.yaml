@@ -23,7 +23,14 @@ include:
     shield: raw_hid_adapter
     snippet: studio-rpc-usb-uart
     artifact-name: glove80_lh-keypeek
-    cmake-args: -DCONFIG_ZMK_STUDIO=y
+    # The Studio TX buffer (default 64) must be larger than the BLE data length (69).
+    # Otherwise a long reply can fill the buffer before it is ever flushed, and hang.
+    # The Raw HID tunnel for Studio is only needed by browsers, so it stays off.
+    cmake-args: >-
+      -DCONFIG_ZMK_STUDIO=y
+      -DCONFIG_ZMK_STUDIO_RPC_TX_BUF_SIZE=256
+      -DCONFIG_ZMK_STUDIO_RPC_RX_BUF_SIZE=128
+      -DCONFIG_ZMK_KEYPEEK_STUDIO_HID_RPC=n
   - board: glove80_rh
   - board: glove80_lh
     shield: settings_reset
