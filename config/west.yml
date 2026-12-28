@@ -4,6 +4,10 @@ manifest:
   remotes:
     - name: aerobreaker
       url-base: https://github.com/Aerobreaker
+    - name: zzeneg
+      url-base: https://github.com/zzeneg
+    - name: srwi
+      url-base: https://github.com/srwi
     # Additional modules containing boards/shields/custom code can be listed here as well
     # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
   projects:
@@ -12,5 +16,12 @@ manifest:
       repo-path: glove80-zmk
       revision: main
       import: app/west.yml
+    # KeyPeek overlay: report active layer and pressed keys to the host
+    - name: zmk-raw-hid
+      remote: zzeneg
+      revision: 6a37765dfab6197292e7a9f47305dcf87386d56a # main, 2026-08-24
+    - name: zmk-keypeek-layer-notifier
+      remote: srwi
+      revision: 23a9e46287e083a66d1d6f1939f68efb1f0f5295 # master, 2026-10-21
   self:
     path: config
