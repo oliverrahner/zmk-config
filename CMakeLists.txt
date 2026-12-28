@@ -1,0 +1,1 @@
+target_sources_ifdef(CONFIG_STUDIO_GATT_NONBLOCKING app PRIVATE src/studio_gatt_transport.c)

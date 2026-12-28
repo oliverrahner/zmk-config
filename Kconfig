@@ -1,0 +1,7 @@
+config STUDIO_GATT_NONBLOCKING
+    bool "ZMK Studio over BLE without blocking the system work queue"
+    depends on ZMK_STUDIO_RPC && ZMK_BLE && !ZMK_STUDIO_TRANSPORT_BLE
+    select RING_BUFFER
+    help
+      Replaces ZMK_STUDIO_TRANSPORT_BLE, which can freeze the keyboard while
+      the keymap is being read. See src/studio_gatt_transport.c.

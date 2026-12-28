@@ -23,14 +23,22 @@ include:
     shield: raw_hid_adapter
     snippet: studio-rpc-usb-uart
     artifact-name: glove80_lh-keypeek
-    # The Studio TX buffer (default 64) must be larger than the BLE data length (69).
-    # Otherwise a long reply can fill the buffer before it is ever flushed, and hang.
+    # Studio over BLE uses src/studio_gatt_transport.c, because the version in the
+    # firmware fork freezes the keyboard. The larger Bluetooth packets are needed to
+    # send the whole keymap within KeyPeek's 3 second limit.
     # The Raw HID tunnel for Studio is only needed by browsers, so it stays off.
     cmake-args: >-
       -DCONFIG_ZMK_STUDIO=y
-      -DCONFIG_ZMK_STUDIO_RPC_TX_BUF_SIZE=256
+      -DCONFIG_ZMK_STUDIO_TRANSPORT_BLE=n
+      -DCONFIG_STUDIO_GATT_NONBLOCKING=y
+      -DCONFIG_ZMK_STUDIO_RPC_TX_BUF_SIZE=512
       -DCONFIG_ZMK_STUDIO_RPC_RX_BUF_SIZE=128
       -DCONFIG_ZMK_KEYPEEK_STUDIO_HID_RPC=n
+      -DCONFIG_BT_CONN_TX_MAX=64
+      -DCONFIG_BT_L2CAP_TX_MTU=247
+      -DCONFIG_BT_BUF_ACL_RX_SIZE=251
+      -DCONFIG_BT_BUF_ACL_TX_SIZE=251
+      -DCONFIG_BT_CTLR_DATA_LENGTH_MAX=251
   - board: glove80_rh
   - board: glove80_lh
     shield: settings_reset
