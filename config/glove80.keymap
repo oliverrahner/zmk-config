@@ -314,89 +314,89 @@
 
 / {
     macros {
-        // cent character
+        // cent character (¢)
 
         cent: cent {
             label = "&CENT";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            tap-ms = <2>;
-            wait-ms = <2>;
+            wait-ms = <10>;
+            tap-ms = <10>;
             bindings =
                 <&macro_press>,
-                <&kp LALT>,
+                <&kp LSHFT &kp RALT>,
                 <&macro_tap>,
-                <&kp KP_N0 &kp KP_N1 &kp KP_N6 &kp KP_N2>,
+                <&kp N5>,
                 <&macro_release>,
-                <&kp LALT>;
+                <&kp LSHFT &kp RALT>;
         };
 
-        // British Pound Sterling character
+        // right-pointing double angle quotation mark (»)
 
         double_angle_quote_close: double_angle_quote_close {
             label = "&DOUBLE_ANGLE_QUOTE_CLOSE";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            tap-ms = <2>;
-            wait-ms = <2>;
+            wait-ms = <10>;
+            tap-ms = <10>;
             bindings =
                 <&macro_press>,
-                <&kp LALT>,
+                <&kp RALT>,
                 <&macro_tap>,
-                <&kp KP_N1 &kp KP_N7 &kp KP_N5>,
+                <&kp RBKT>,
                 <&macro_release>,
-                <&kp LALT>;
+                <&kp RALT>;
         };
 
-        // British Pound Sterling character
+        // left-pointing double angle quotation mark («)
 
         double_angle_quote_open: double_angle_quote_open {
             label = "&DOUBLE_ANGLE_QUOTE_OPEN";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            tap-ms = <2>;
-            wait-ms = <2>;
+            wait-ms = <10>;
+            tap-ms = <10>;
             bindings =
                 <&macro_press>,
-                <&kp LALT>,
+                <&kp RALT>,
                 <&macro_tap>,
-                <&kp KP_N1 &kp KP_N7 &kp KP_N4>,
+                <&kp LBKT>,
                 <&macro_release>,
-                <&kp LALT>;
+                <&kp RALT>;
         };
 
-        // cdot = interpunct or space dot
+        // cdot = interpunct or space dot (·)
 
         interpunct: interpunct {
             label = "&INTERPUNCT";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            tap-ms = <2>;
-            wait-ms = <2>;
+            wait-ms = <10>;
+            tap-ms = <10>;
             bindings =
                 <&macro_press>,
-                <&kp LALT>,
+                <&kp LSHFT &kp RALT>,
                 <&macro_tap>,
-                <&kp KP_N0 &kp KP_N2 &kp KP_N5 &kp KP_N0>,
+                <&kp SEMI>,
                 <&macro_release>,
-                <&kp LALT>;
+                <&kp LSHFT &kp RALT>;
         };
 
-        // British Pound Sterling character
+        // British Pound Sterling character (£)
 
         pound: pound {
             label = "&POUND";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            tap-ms = <2>;
-            wait-ms = <2>;
+            wait-ms = <10>;
+            tap-ms = <10>;
             bindings =
                 <&macro_press>,
-                <&kp LALT>,
+                <&kp RALT>,
                 <&macro_tap>,
-                <&kp KP_N0 &kp KP_N1 &kp KP_N6 &kp KP_N3>,
+                <&kp N4>,
                 <&macro_release>,
-                <&kp LALT>;
+                <&kp RALT>;
         };
 
         // Snipping_Tool
@@ -415,36 +415,38 @@
                 <&kp LGUI &kp LSHFT &kp S>;
         };
 
-        // British Pound Sterling character
+        // superscript one (¹)
 
         superscript_1: superscript_1 {
             label = "&SUPERSCRIPT_1";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            tap-ms = <2>;
-            wait-ms = <2>;
+            wait-ms = <10>;
+            tap-ms = <10>;
             bindings =
                 <&macro_press>,
-                <&kp LALT>,
+                <&kp LSHFT &kp RALT>,
                 <&macro_tap>,
-                <&kp KP_N0 &kp KP_N1 &kp KP_N8 &kp KP_N5>,
+                <&kp N1>,
                 <&macro_release>,
-                <&kp LALT>;
+                <&kp LSHFT &kp RALT>;
         };
+
+        // Yen character (¥)
 
         Yen_currency: Yen_currency {
             label = "&YEN_CURRENCY";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            tap-ms = <2>;
-            wait-ms = <2>;
+            wait-ms = <10>;
+            tap-ms = <10>;
             bindings =
                 <&macro_press>,
-                <&kp LALT>,
+                <&kp LSHFT &kp RALT>,
                 <&macro_tap>,
-                <&kp KP_N0 &kp KP_N1 &kp KP_N6 &kp KP_N5>,
+                <&kp N4>,
                 <&macro_release>,
-                <&kp LALT>;
+                <&kp LSHFT &kp RALT>;
         };
 
         ra_e: ra_e {
@@ -594,9 +596,9 @@
 &kp F1       &kp F2             &kp F3       &kp F4     &kp F5                                                                                       &kp F6    &kp F7        &kp F8        &kp F9       &kp F10
 &kp GRAVE    &kp N1             &kp N2       &kp N3     &kp N4     &kp N5                                                                    &kp N6  &kp N7    &kp N8        &kp N9        &kp N0       &kp FSLH
 &kp ESC      &kp Z              &kp Y        &kp U      &lt 5 A    &kp Q                                                                     &kp P   &lt 6 B   &kp M         &kp L         &kp F        &eszett
-&kp LALT     &mt LSHFT C        &mt LCTRL S  &lt 1 I    &lt 2 E    &kp O                                                                     &kp D   &lt 2 T   &lt 1 N       &mt RCTRL R   &mt RSHFT H  &mt LALT J
-&kp F24      &kp V              &kp X        &umlaut_u  &umlaut_a  &umlaut_o  &kp SPACE  &kp LGUI  &kp RALT    &kp K_APP  &kp RGUI  &kp TAB  &kp W   &kp G     &kp COMMA     &kp DOT       &kp K        &kp LALT
-&magic 11 0  &kp LC(SEMICOLON)  &ra_e        &kp LALT   &kp TAB               &kp BSPC   &kp RET   &kp DEL     &kp RALT   &kp RET   &none            &kp BSLH  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_MUTE   &kp RCTRL
+&kp LALT     &mt LSHFT C        &mt LGUI S   &lt 1 I    &lt 2 E    &kp O                                                                     &kp D   &lt 2 T   &lt 1 N       &mt RGUI R    &mt RSHFT H  &mt LALT J
+&kp LA(SPACE) &kp V              &kp X        &umlaut_u  &umlaut_a  &umlaut_o  &kp SPACE  &kp LCTRL  &kp RALT    &kp GLOBE  &kp RCTRL  &kp TAB  &kp W   &kp G     &kp COMMA     &kp DOT       &kp K        &kp LALT
+&magic 11 0  &kp LC(SEMICOLON)  &ra_e        &kp LGUI   &kp TAB               &kp BSPC   &kp RET   &kp DEL     &kp RALT   &kp RET   &none            &kp BSLH  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_MUTE   &kp RCTRL
             >;
         };
 
@@ -616,8 +618,8 @@
 &kp C_BRI_DN  &kp C_BRI_UP  &none           &none           &none                                                                                      &none         &none         &none         &none        &kp PAUSE_BREAK
 &none         &none         &none           &interpunct     &pound           &none                                                        &kp TAB      &kp KP_SLASH  &kp LS(RBKT)  &kp KP_MINUS  &none        &none
 &kp TAB       &kp PG_UP     &kp BSPC        &kp UP_ARROW    &kp DEL          &kp PG_DN                                                    &none        &kp N7        &kp N8        &kp N9        &kp KP_PLUS  &kp LS(MINUS)
-&none         &kp HOME      &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp END                                                      &none        &kp N4        &kp N5        &kp N6        &kp DOT      &kp SEMI
-&kp LSHFT     &kp ESC       &kp TAB         &kp INS         &kp RET          &kp LC(Z)  &trans  &trans  &trans    &trans  &trans  &trans  &kp LS(DOT)  &kp N1        &kp N2        &kp N3        &kp COMMA    &none
+&none         &kp LG(LEFT)  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp LG(RIGHT)                                                &none        &kp N4        &kp N5        &kp N6        &kp DOT      &kp SEMI
+&kp LSHFT     &kp ESC       &kp TAB         &kp INS         &kp RET          &kp LG(Z)  &trans  &trans  &trans    &trans  &trans  &trans  &kp LS(DOT)  &kp N1        &kp N2        &kp N3        &kp COMMA    &none
 &magic 11 0   &none         &none           &kp F11         &kp F12                     &trans  &trans  &trans    &trans  &trans  &trans               &kp N0        &kp KP_PLUS   &kp KP_MINUS  &none        &none
             >;
         };
@@ -704,9 +706,9 @@
 &kp F1       &kp F2       &kp F3       &kp F4    &kp F5                                                                                  &kp F6    &kp F7        &kp F8        &kp F9               &kp F10
 &kp GRAVE    &kp N1       &kp N2       &kp N3    &kp N4   &kp N5                                                                 &kp N6  &kp N7    &kp N8        &kp N9        &kp N0               &kp FSLH
 &kp ESC      &kp Q        &kp W        &kp E     &lt 5 R  &kp T                                                                  &kp Y   &lt 6 U   &kp I         &kp O         &kp P                &kp LBKT
-&kp LALT     &mt LSHFT A  &mt LCTRL S  &lt 1 D   &lt 2 F  &kp G                                                                  &kp H   &lt 2 J   &lt 1 K       &mt RCTRL L   &mt RSHFT SEMICOLON  &mt LALT SQT
-&kp PSCRN    &kp Z        &kp X        &kp C     &kp V    &kp B   &kp SPACE  &kp LGUI  &kp RALT    &kp K_APP  &kp RGUI  &kp TAB  &kp N   &kp M     &kp COMMA     &kp DOT       &kp FSLH             &kp SPACE
-&magic 11 0  &none        &ra_e        &kp LALT  &kp TAB          &kp BSPC   &kp RET   &kp DEL     &kp RALT   &kp RET   &none            &kp BSLH  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_MUTE           &kp RCTRL
+&kp LALT     &mt LSHFT A  &mt LGUI S   &lt 1 D   &lt 2 F  &kp G                                                                  &kp H   &lt 2 J   &lt 1 K       &mt RGUI L    &mt RSHFT SEMICOLON  &mt LALT SQT
+&kp PSCRN    &kp Z        &kp X        &kp C     &kp V    &kp B   &kp SPACE  &kp LCTRL  &kp RALT    &kp GLOBE  &kp RCTRL  &kp TAB  &kp N   &kp M     &kp COMMA     &kp DOT       &kp FSLH             &kp SPACE
+&magic 11 0  &none        &ra_e        &kp LGUI  &kp TAB          &kp BSPC   &kp RET   &kp DEL     &kp RALT   &kp RET   &none            &kp BSLH  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_MUTE           &kp RCTRL
             >;
         };
 
