@@ -71,6 +71,7 @@
 #define LAYER_QWERTY_HRM 10
 #define LAYER_Magic 11
 #define LAYER_Navigation 12
+#define LAYER_HomeAssistant 13
 
 /* To deal with the situation where there is no Lower layer, to keep &lower happy */
 
@@ -597,9 +598,9 @@
 &kp F1       &kp F2             &kp F3       &kp F4     &kp F5                                                                                       &kp F6    &kp F7        &kp F8        &kp F9       &kp F10
 &kp GRAVE    &kp N1             &kp N2       &kp N3     &kp N4     &kp N5                                                                    &kp N6  &kp N7    &kp N8        &kp N9        &kp N0       &kp FSLH
 &kp ESC      &kp Z              &kp Y        &kp U      &lt 5 A    &kp Q                                                                     &kp P   &lt 6 B   &kp M         &kp L         &kp F        &eszett
-&kp LALT     &mt LSHFT C        &mt LGUI S   &lt 1 I    &lt 2 E    &kp O                                                                     &kp D   &lt 12 T  &lt 1 N       &mt RGUI R    &mt RSHFT H  &mt LALT J
+&kp LGUI     &mt LSHFT C        &mt LGUI S   &lt 1 I    &lt 2 E    &kp O                                                                     &kp D   &lt 12 T  &lt 1 N       &mt RGUI R    &mt RSHFT H  &mt LALT J
 &kp LA(SPACE) &kp V              &kp X        &umlaut_u  &umlaut_a  &umlaut_o  &kp SPACE  &kp LCTRL  &kp RALT    &kp GLOBE  &kp RCTRL  &kp TAB  &kp W   &kp G     &kp COMMA     &kp DOT       &kp K        &kp LALT
-&magic 11 0  &kp LC(SEMICOLON)  &ra_e        &kp LGUI   &kp TAB               &kp BSPC   &kp RET   &kp DEL     &kp RALT   &kp RET   &kp LG(SPACE)    &kp BSLH  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_MUTE   &kp RCTRL
+&magic 11 0  &kp LC(SEMICOLON)  &ra_e        &kp LGUI   &kp TAB               &kp BSPC   &kp RET   &kp DEL     &kp RALT   &kp RET   &lt 13 LG(SPACE) &kp BSLH  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_MUTE   &kp RCTRL
             >;
         };
 
@@ -707,7 +708,7 @@
 &kp F1       &kp F2       &kp F3       &kp F4    &kp F5                                                                                  &kp F6    &kp F7        &kp F8        &kp F9               &kp F10
 &kp GRAVE    &kp N1       &kp N2       &kp N3    &kp N4   &kp N5                                                                 &kp N6  &kp N7    &kp N8        &kp N9        &kp N0               &kp FSLH
 &kp ESC      &kp Q        &kp W        &kp E     &lt 5 R  &kp T                                                                  &kp Y   &lt 6 U   &kp I         &kp O         &kp P                &kp LBKT
-&kp LALT     &mt LSHFT A  &mt LGUI S   &lt 1 D   &lt 2 F  &kp G                                                                  &kp H   &lt 12 J  &lt 1 K       &mt RGUI L    &mt RSHFT SEMICOLON  &mt LALT SQT
+&kp LGUI     &mt LSHFT A  &mt LGUI S   &lt 1 D   &lt 2 F  &kp G                                                                  &kp H   &lt 12 J  &lt 1 K       &mt RGUI L    &mt RSHFT SEMICOLON  &mt LALT SQT
 &kp PSCRN    &kp Z        &kp X        &kp C     &kp V    &kp B   &kp SPACE  &kp LCTRL  &kp RALT    &kp GLOBE  &kp RCTRL  &kp TAB  &kp N   &kp M     &kp COMMA     &kp DOT       &kp FSLH             &kp SPACE
 &magic 11 0  &none        &ra_e        &kp LGUI  &kp TAB          &kp BSPC   &kp RET   &kp DEL     &kp RALT   &kp RET   &none            &kp BSLH  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_MUTE           &kp RCTRL
             >;
@@ -720,7 +721,7 @@
 &none        &rgb_ug RGB_SPI  &rgb_ug RGB_SAI  &rgb_ug RGB_HUI  &rgb_ug RGB_BRI  &rgb_ug RGB_TOG                                                                &none  &none  &none   &none  &none  &sys_reset
 &bootloader  &rgb_ug RGB_SPD  &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &rgb_ug RGB_BRD  &rgb_ug RGB_EFF                                                                &to 3  &to 4  &none   &none  &none  &bootloader
 &sys_reset   &none            &none            &none            &none            &none            &bt_2  &bt_3  &studio_unlock    &studio_unlock  &none  &none  &to 0  &to 7  &none   &none  &none  &none
-&none        &none            &none            &none            &none                             &bt_0  &bt_1  &out OUT_USB      &none           &none  &none         &to 9  &to 10  &none  &none  &none
+&none        &none            &none            &none            &none                             &bt_0  &bt_1  &none             &none           &none  &none         &to 9  &to 10  &none  &none  &none
             >;
         };
 
@@ -737,6 +738,21 @@
 &none         &kp LG(LEFT)  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp LG(RIGHT)                                                    &none    &trans  &kp LALT  &kp RGUI  &kp RSHFT  &none
 &kp LSHFT     &kp ESC       &kp TAB         &kp INS         &kp RET          &kp LG(Z)  &trans  &trans  &trans    &trans  &trans  &trans      &none    &none   &none   &none     &none     &none
 &magic 11 0   &none         &none           &kp F11         &kp F12                     &trans  &trans  &trans    &trans  &trans  &trans               &none   &none   &none     &none     &none
+            >;
+        };
+
+        /*
+         * Held with the Raycast thumb key. The keys send nothing: the overlay app on the
+         * Mac sees layer and key position and calls Home Assistant.
+         */
+        layer_HomeAssistant {
+            bindings = <
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+&magic 11 0  &none  &none  &none  &none  &none  &none  &none  &none  &none  &trans  &none  &none  &none  &none  &none
             >;
         };
     };
