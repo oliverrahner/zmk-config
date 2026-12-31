@@ -600,7 +600,7 @@
 &kp ESC      &kp Z              &kp Y        &kp U      &lt 5 A    &kp Q                                                                     &kp P   &lt 6 B   &kp M         &kp L         &kp F        &eszett
 &kp LGUI     &mt LSHFT C        &mt LGUI S   &lt 1 I    &lt 2 E    &kp O                                                                     &kp D   &lt 12 T  &lt 1 N       &mt RGUI R    &mt RSHFT H  &mt LALT J
 &kp LA(SPACE) &kp V              &kp X        &umlaut_u  &umlaut_a  &umlaut_o  &kp SPACE  &kp LCTRL  &kp RALT    &kp GLOBE  &kp RCTRL  &kp TAB  &kp W   &kp G     &kp COMMA     &kp DOT       &kp K        &kp LALT
-&magic 11 0  &kp LA(SEMICOLON)  &ra_e        &kp LGUI   &kp TAB               &kp BSPC   &kp RET   &kp DEL     &kp RALT   &kp RET   &lt 13 LG(SPACE) &kp BSLH  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_MUTE   &kp RCTRL
+&magic 11 0  &kp LG(SEMICOLON)  &ra_e        &kp LGUI   &kp TAB               &kp BSPC   &kp RET   &kp DEL     &kp RALT   &kp RET   &lt 13 LG(SPACE) &kp BSLH  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_MUTE   &kp RCTRL
             >;
         };
 
